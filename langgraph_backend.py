@@ -35,6 +35,15 @@ graph.add_edge('chat_node',END)
 
 chatbot = graph.compile(checkpointer=checkpointer)
 
+# CONFIG = {'configurable':{"thread_id":'thread_id'}}
+
+# response = chatbot.invoke(
+#   {'messages':[HumanMessage(content='Ji im harsh')]},
+#   config=CONFIG
+# )
+
+# print(chatbot.get_state(config = CONFIG).values['messages'])
+
 # for message_chunk, metadata in chatbot.stream(
 #   {'messages':[HumanMessage(content='What is the recipe to make pasta')]},
 #   config={'configurable':{'thread_id':'thread-1'}},
