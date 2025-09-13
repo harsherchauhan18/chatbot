@@ -23,7 +23,7 @@ def chat_node(state: ChatState):
   # send to llm
   response = model.invoke(prompt)
   # response store state
-  return {'messages':response}
+  return {'messages':[response]}
 
 conn = sqlite3.connect(database='chatbot.db',check_same_thread=False)
 
@@ -45,15 +45,15 @@ def retrieve_all_threads():
   for checkpoint in checkpointer.list(None): 
     all_threads.add(checkpoint.config['configurable']['thread_id'])
 
-    return list(all_threads)
+  return list(all_threads)
 
 # test 
 
-# CONFIG = {'configurable':{"thread_id":'thread-1'}} 
-# # every thread is storing individual chat data
-# response = chatbot.invoke(
-#   {'messages':[HumanMessage(content='hi im harshvardhan')]},
-#   config=CONFIG,
-# )
+CONFIG = {'configurable':{"thread_id":'thread-1'}} 
+# every thread is storing individual chat data
+response = chatbot.invoke(
+  {'messages':[HumanMessage(content='hi im harshvardhan')]},
+  config=CONFIG,
+)
 
-# print(response)
+print(response)

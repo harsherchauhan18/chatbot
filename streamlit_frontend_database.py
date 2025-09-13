@@ -2,6 +2,8 @@ import streamlit as st
 from langgraph_database_backend import chatbot, retrieve_all_threads
 from langchain_core.messages import HumanMessage
 import uuid
+from langgraph.checkpoint.sqlite import SqliteSaver
+
 
 # ************************* utility functions ***********
 
@@ -84,6 +86,14 @@ if user_input:
     st.text(user_input)
 
   CONFIG = {'configurable':{"thread_id":st.session_state['thread_id']}}  
+
+  CONFIG = {
+      'configurable':{"thread_id":st.session_state['thread_id']},
+      'metadata': {  # asked to add 
+        'thread_id': st.session_state['thread_id']
+      },
+      'run_name': 'chatt_turn', # optional
+  }
 
   # first add the msg to msg history
   with st.chat_message('assistant'):
