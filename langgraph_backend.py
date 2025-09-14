@@ -24,7 +24,7 @@ def chat_node(state: ChatState):
   # response store state
   return {'messages':response}
 
-checkpointer = MemorySaver()
+checkpointer = MemorySaver()   # 
 
 graph = StateGraph(ChatState)
 

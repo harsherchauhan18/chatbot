@@ -1,9 +1,9 @@
 import streamlit as st
 from langgraph_backend import chatbot
 from langchain_core.messages import HumanMessage
-import uuid
+import uuid  # generated unique ids 
 
-# ************************* utility functions ***********
+#                 ********************* utility functions ******************
 
 def generate_thread_id():
   thread_id = uuid.uuid4()
@@ -23,8 +23,9 @@ def load_conversation(thread_id):
   return chatbot.get_state(config={'configurable': {'thread_id': thread_id}}).values['messages']  # taken from the graph
 
 # st.session_state -> dict -> 
+# in session state only one thread id(current one) and its chat(stored in msg history) is present and list of all thread ids(in chat_thread_id)
 
-# SESSION SETUP 
+#                       ******************SESSION SETUP******************** 
 
 if 'message_history' not in st.session_state:
   st.session_state['message_history'] = []
@@ -37,7 +38,7 @@ if 'chat_threads' not in st.session_state:
 
 add_thread(st.session_state['thread_id'])
 
-# SIDEBAR UI
+#                       *********************SIDEBAR UI********************
 
 st.sidebar.title('LangGraph Chatbot')
 if st.sidebar.button('New Chat'):
@@ -61,7 +62,7 @@ for thread_id in st.session_state['chat_threads'][::-1]:
 
     st.session_state['message_history'] = temp_messages  
  
-# MAIN UI
+#                            *****************MAIN UI*****************
 
 # LOADING THE CONVERSATION HISTORY
 

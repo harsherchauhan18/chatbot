@@ -85,11 +85,11 @@ if user_input:
   with st.chat_message('user'):
     st.text(user_input)
 
-  CONFIG = {'configurable':{"thread_id":st.session_state['thread_id']}}  
+  # CONFIG = {'configurable':{"thread_id":st.session_state['thread_id']}}  
 
   CONFIG = {
       'configurable':{"thread_id":st.session_state['thread_id']},
-      'metadata': {  # asked to add 
+      'metadata': {  # asked to add for langsmith thread section
         'thread_id': st.session_state['thread_id']
       },
       'run_name': 'chatt_turn', # optional

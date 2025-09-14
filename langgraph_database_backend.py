@@ -1,9 +1,9 @@
-import sqlite3
+import sqlite3  # added
 from langgraph.graph import StateGraph,START,END
 from dotenv import load_dotenv
 from typing import TypedDict,Annotated
 from langchain_google_genai import ChatGoogleGenerativeAI
-from langgraph.checkpoint.sqlite import SqliteSaver
+from langgraph.checkpoint.sqlite import SqliteSaver  # added
 import os
 from langgraph.graph.message import add_messages
 from langchain_core.messages import BaseMessage, HumanMessage
@@ -25,10 +25,10 @@ def chat_node(state: ChatState):
   # response store state
   return {'messages':[response]}
 
-conn = sqlite3.connect(database='chatbot.db',check_same_thread=False)
+conn = sqlite3.connect(database='chatbot.db',check_same_thread=False) 
 
 # checkpointer 
-checkpointer = SqliteSaver(conn=conn)
+checkpointer = SqliteSaver(conn=conn) # the checkpointer is what makes your chatbot “remember” all conversations permanently
 
 graph = StateGraph(ChatState)
 
